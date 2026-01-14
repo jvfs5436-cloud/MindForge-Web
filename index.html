@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindForge | AI Technical Notes</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Import Map for CDNs -->
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/generative-ai": "https://esm.run/@google/generative-ai",
+          "octokit": "https://esm.run/octokit",
+          "marked": "https://esm.run/marked"
+        }
+      }
+    </script>
+</head>
+
+<body>
+
+    <!-- LOGIN VIEW -->
+    <section id="login-view" class="view active">
+        <div class="login-container">
+            <h1 class="brand-title">MindForge</h1>
+            <p class="brand-subtitle">Serverless Technical Knowledge.</p>
+
+            <form id="login-form">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="username-input" placeholder="e.g. jv" autocomplete="off" required>
+                </div>
+
+                <div class="input-group">
+                    <label>GitHub Personal Token (Repo Scope)</label>
+                    <input type="password" id="github-token-input" placeholder="ghp_..." autocomplete="off" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Repository Name</label>
+                    <input type="text" id="repo-input" placeholder="MindForge-Data" value="MindForge-Data" required>
+                </div>
+
+                <div class="input-group">
+                    <label>AI API Key (Google Gemini)</label>
+                    <input type="password" id="ai-key-input" placeholder="AIza..." autocomplete="off" required>
+                </div>
+
+                <button type="submit" class="btn-primary">Connect Workspace</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="dashboard-view" class="view hidden">
+        <header class="app-header">
+            <div class="header-left">
+                <h2 class="brand-logo">MindForge</h2>
+                <span id="user-display" class="user-badge">User</span>
+                <span id="status-indicator" class="status-badge online">Synced</span>
+            </div>
+            <div class="header-right">
+                <button id="btn-new-note" class="btn-primary">+ New Note</button>
+                <button id="btn-logout" class="btn-secondary">Unlink</button>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <!-- NOTES LIST -->
+            <div class="notes-section">
+                <div class="filters">
+                    <input type="text" id="search-input" placeholder="Search notes...">
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                        <option value="unity">Unity</option>
+                        <option value="unreal">Unreal</option>
+                        <option value="blender">Blender</option>
+                        <option value="gamedev">Game Dev</option>
+                        <option value="mentoring">Mentoring</option>
+                    </select>
+                </div>
+                <div id="notes-grid" class="notes-grid">
+                    <!-- Notes injected here -->
+                </div>
+            </div>
+
+            <!-- EDITOR / CHAT PANEL -->
+            <aside class="side-panel">
+
+                <!-- EDITOR -->
+                <div id="editor-panel" class="panel-state active">
+                    <h3>Note Editor</h3>
+                    <form id="note-form">
+                        <input type="text" id="note-title" placeholder="Title" required>
+                        <div class="meta-row">
+                            <select id="note-category">
+                                <option value="gamedev">General</option>
+                                <option value="unity">Unity</option>
+                                <option value="unreal">Unreal</option>
+                                <option value="blender">Blender</option>
+                                <option value="mentoring">Mentoring</option>
+                            </select>
+                            <input type="text" id="note-tags" placeholder="Tags (comma sep)">
+                        </div>
+                        <textarea id="note-content" placeholder="Write your technical notes here..."
+                            required></textarea>
+
+                        <div class="form-actions">
+                            <button type="button" id="btn-ask-ai" class="btn-ai">Ask AI Mentor</button>
+                            <button type="submit" class="btn-save">Save to GitHub</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- AI CHAT -->
+                <div id="ai-panel" class="panel-state hidden">
+                    <div class="ai-header">
+                        <h3>AI Mentor</h3>
+                        <button id="btn-close-ai" class="btn-icon">×</button>
+                    </div>
+                    <div id="chat-history" class="chat-history">
+                        <div class="chat-message ai">
+                            <p>Hello! I analyze your notes to give contextual advice. What are you working on?</p>
+                        </div>
+                    </div>
+                    <form id="chat-form">
+                        <input type="text" id="chat-input" placeholder="Ask a question..." required>
+                        <button type="submit" class="btn-send">Send</button>
+                    </form>
+                </div>
+
+            </aside>
+        </main>
+    </section>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

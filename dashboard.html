@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindForge | Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="logo" style="font-size: 1.5rem;">MindForge</h2>
+            </div>
+
+            <nav class="category-list">
+                <div class="nav-item active" data-category="all">⚡ Todos</div>
+                <div class="nav-item" data-category="blender">🎨 Blender</div>
+                <div class="nav-item" data-category="unity">🎮 Unity</div>
+                <div class="nav-item" data-category="unreal">🤘 Unreal Engine</div>
+                <div class="nav-item" data-category="gamedev">🕹️ Game Dev Geral</div>
+                <div class="nav-item" data-category="mentoring" style="color: var(--accent-color);">🧠 Mentoring</div>
+            </nav>
+
+            <div class="user-profile">
+                <span id="user-email" style="font-size: 0.85rem; color: var(--text-secondary);">Carregando...</span>
+                <button id="logout-btn" class="btn" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Sair</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="toolbar">
+                <h1 id="page-title">Minhas Anotações</h1>
+                <button class="btn btn-primary">+ Nova Nota</button>
+            </div>
+
+            <!-- Notes Grid -->
+            <div class="notes-grid" id="notes-container">
+                <!-- Example Card -->
+                <div class="note-card">
+                    <h3 class="note-title">Workflow de Assets 3D</h3>
+                    <p class="note-preview">Para exportar do Blender para Unity com escala correta, é preciso aplicar
+                        todas as transformações e usar o sistema métrico...</p>
+                    <span class="note-tag">Blender</span>
+                </div>
+
+                <div class="note-card" style="border-left: 3px solid var(--accent-color);">
+                    <h3 class="note-title">Decisão: Arquitetura de Rede</h3>
+                    <p class="note-preview">Optamos por usar Photon Fusion pela capacidade de client-side prediction
+                        nativa. O Mirror seria mais simples mas...</p>
+                    <span class="note-tag" style="background-color: var(--accent-color); color: white;">Mentoring</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Chat Trigger -->
+    <div class="chat-widget" title="Falar com Mentor IA">
+        <span style="font-size: 24px;">🤖</span>
+    </div>
+
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
